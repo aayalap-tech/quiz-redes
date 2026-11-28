@@ -63,7 +63,6 @@
         return;
       }
 
-      // Recuperamos el historial de preguntas ya vistas en este video
       const claveMemoria = `historial_preguntas_${videoId}`;
       let vistas = JSON.parse(localStorage.getItem(claveMemoria) || "[]");
 
@@ -77,12 +76,10 @@
           return;
         }
 
-        // Si ya completó las 5 preguntas, limpiamos el historial para empezar una ronda nueva
         if (data.cicloReiniciado) {
           vistas = [];
         }
 
-        // Agregamos la pregunta actual a la lista de vistas
         if (!vistas.includes(data.preguntaId)) {
           vistas.push(data.preguntaId);
         }
@@ -121,6 +118,9 @@
     function iniciarTemporizador(segundos) {
       let restante = segundos;
       const reloj = document.getElementById("temporizador");
+      reloj.classList.remove("peligro");
+      const segInit = restante < 10 ? `0${restante}` : restante;
+      reloj.textContent = `00:${segInit}`;
 
       intervaloTiempo = setInterval(() => {
         restante--;
