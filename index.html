@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación de Módulo | Redes y Comunicaciones</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="contenedor">
+    <!-- Pantalla de carga o bloqueo -->
+    <div id="pantalla-mensaje" class="tarjeta oculto">
+      <h2 id="mensaje-titulo">Cargando evaluación...</h2>
+      <p id="mensaje-texto"></p>
+      <button id="btn-reintentar" class="btn-principal oculto" onclick="location.reload()">Intentar de nuevo</button>
+    </div>
+
+    <!-- Pantalla del cuestionario activo -->
+    <div id="pantalla-quiz" class="tarjeta oculto">
+      <div class="cabecera">
+        <span id="titulo-modulo" class="etiqueta">Módulo</span>
+        <div id="temporizador" class="reloj">00:45</div>
+      </div>
+
+      <h2 id="texto-pregunta">¿Pregunta?</h2>
+      <div id="lista-opciones" class="opciones"></div>
+
+      <button id="btn-enviar" class="btn-principal" disabled onclick="enviarRespuesta()">Verificar respuesta</button>
+    </div>
+
+    <!-- Pantalla de éxito con el código para Hotmart -->
+    <div id="pantalla-exito" class="tarjeta oculto">
+      <div class="icono-exito">✓</div>
+      <h2>¡Respuesta Correcta!</h2>
+      <p>Copia este código y pégalo en la evaluación de Hotmart para desbloquear la siguiente clase:</p>
+      
+      <div class="caja-codigo">
+        <span id="codigo-secreto">---</span>
+        <button onclick="copiarCodigo()" class="btn-copiar">Copiar</button>
+      </div>
+      <small id="aviso-copiado" class="aviso-verde oculto">¡Código copiado al portapapeles!</small>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const videoId = params.get("v");
+
+    let preguntaActualId = null;
+    let opcionElegida = null;
+    let intervaloTiempo = null;
+
+    function mostrarPantalla(id) {
+      document.querySelectorAll(".tarjeta").forEach(el => el.classList.add("oculto"));
+      document.getElementById(id).classList.remove("oculto");
+    }
+
+    async function cargarQuiz() {
+      mostrarPantalla("pantalla-mensaje");
+      if (!videoId) {
+        document.getElementById("mensaje-titulo").textContent = "Acceso Restringido";
+        document.getElementById("mensaje-texto").textContent = "Debes ingresar desde el enlace oficial dentro de tu clase en Hotmart.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/quiz?v=${encodeURIComponent(videoId)}`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          document.getElementById("mensaje-titulo").textContent = "Enlace no válido";
+          document.getElementById("mensaje-texto").textContent = data.error;
+          return;
+        }
+
+        preguntaActualId = data.preguntaId;
+        document.getElementById("titulo-modulo").textContent = data.titulo;
+        document.getElementById("texto-pregunta").textContent = data.pregunta;
+
+        const contenedorOpciones = document.getElementById("lista-opciones");
+        contenedorOpciones.innerHTML = "";
+
+        data.opciones.forEach((texto, index) => {
+          const btn = document.createElement("button");
+          btn.className = "opcion-btn";
+          btn.textContent = texto;
+          btn.onclick = () => seleccionarOpcion(index, btn);
+          contenedorOpciones.appendChild(btn);
+        });
+
+        mostrarPantalla("pantalla-quiz");
+        iniciarTemporizador(data.tiempo);
+      } catch (err) {
+        document.getElementById("mensaje-titulo").textContent = "Error de conexión";
+        document.getElementById("mensaje-texto").textContent = "Verifica tu internet e intenta nuevamente.";
+      }
+    }
+
+    function seleccionarOpcion(index, botonHtml) {
+      opcionElegida = index;
+      document.querySelectorAll(".opcion-btn").forEach(b => b.classList.remove("seleccionada"));
+      botonHtml.classList.add("seleccionada");
+      document.getElementById("btn-enviar").disabled = false;
+    }
+
+    function iniciarTemporizador(segundos) {
+      let restante = segundos;
+      const reloj = document.getElementById("temporizador");
+
+      intervaloTiempo = setInterval(() => {
+        restante--;
+        const segFormat = restante < 10 ? `0${restante}` : restante;
+        reloj.textContent = `00:${segFormat}`;
+
+        if (restante <= 10) {
+          reloj.classList.add("peligro");
+        }
+
+        if (restante <= 0) {
+          clearInterval(intervaloTiempo);
+          expulsarPorTiempo();
+        }
+      }, 1000);
+    }
+
+    function expulsarPorTiempo() {
+      document.getElementById("mensaje-titulo").textContent = "¡Tiempo agotado!";
+      document.getElementById("mensaje-texto").textContent = "Se acabó el tiempo límite para esta pregunta. Se te asignará una nueva pregunta aleatoria.";
+      document.getElementById("btn-reintentar").classList.remove("oculto");
+      mostrarPantalla("pantalla-mensaje");
+    }
+
+    async function enviarRespuesta() {
+      clearInterval(intervaloTiempo);
+      const btnEnviar = document.getElementById("btn-enviar");
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Verificando...";
+
+      const res = await fetch(`/api/quiz?v=${encodeURIComponent(videoId)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          preguntaId: preguntaActualId,
+          respuestaSeleccionada: opcionElegida
+        })
+      });
+
+      const resultado = await res.json();
+
+      if (resultado.aprobado) {
+        document.getElementById("codigo-secreto").textContent = resultado.codigo;
+        mostrarPantalla("pantalla-exito");
+      } else {
+        document.getElementById("mensaje-titulo").textContent = "Respuesta Incorrecta";
+        document.getElementById("mensaje-texto").textContent = resultado.mensaje;
+        document.getElementById("btn-reintentar").classList.remove("oculto");
+        mostrarPantalla("pantalla-mensaje");
+      }
+    }
+
+    function copiarCodigo() {
+      const codigo = document.getElementById("codigo-secreto").textContent;
+      navigator.clipboard.writeText(codigo);
+      document.getElementById("aviso-copiado").classList.remove("oculto");
+    }
+
+    cargarQuiz();
+  </script>
+</body>
+</html>
