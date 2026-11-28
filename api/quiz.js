@@ -16,10 +16,17 @@ import avanzadoM3 from "../preguntas/avanzado-m3.js";
 import avanzadoM4 from "../preguntas/avanzado-m4.js";
 import avanzadoM5 from "../preguntas/avanzado-m5.js";
 
+import expertoM1 from "../preguntas/experto-m1.js";
+import expertoM2 from "../preguntas/experto-m2.js";
+import expertoM3 from "../preguntas/experto-m3.js";
+import expertoM4 from "../preguntas/experto-m4.js";
+import expertoM5 from "../preguntas/experto-m5.js";
+
 const bancoPreguntas = {
   ...basicoM1, ...basicoM2, ...basicoM3, ...basicoM4, ...basicoM5,
   ...intermedioM1, ...intermedioM2, ...intermedioM3, ...intermedioM4, ...intermedioM5,
   ...avanzadoM1, ...avanzadoM2, ...avanzadoM3, ...avanzadoM4, ...avanzadoM5,
+  ...expertoM1, ...expertoM2, ...expertoM3, ...expertoM4, ...expertoM5,
 };
 
 export default function handler(req, res) {
