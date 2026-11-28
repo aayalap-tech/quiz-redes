@@ -1,11 +1,11 @@
-module.exports = {
+export default {
   "experto-m4-v1": {
     titulo: "Experto - M4 Video 1: Arquitectura AAA y TACACS+ vs RADIUS",
     tiempoSegundos: 55,
     codigoDesbloqueo: "EXP-M4V1-618",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m4v1_1",
+        id: 1,
         pregunta: "¿Qué diferencia fundamental existe entre TACACS+ y RADIUS respecto al cifrado y transporte?",
         opciones: [
           "TACACS+ usa TCP puerto 49 y cifra todo el cuerpo del paquete; RADIUS usa UDP puertos 1812/1813 y solo cifra la contraseña",
@@ -16,7 +16,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v1_2",
+        id: 2,
         pregunta: "¿Por qué se prefiere TACACS+ sobre RADIUS para la administración de dispositivos de red (routers y switches)?",
         opciones: [
           "Porque separa los procesos de Autenticación, Autorización y Accounting, permitiendo autorizar cada comando CLI ejecutado por el administrador",
@@ -27,7 +27,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v1_3",
+        id: 3,
         pregunta: "¿Qué función cumple la 'A' de Accounting (Contabilidad/Auditoría) en la arquitectura AAA?",
         opciones: [
           "Registrar quién inició sesión, cuándo lo hizo, qué comandos ejecutó y cuándo se desconectó para auditoría forense",
@@ -38,7 +38,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v1_4",
+        id: 4,
         pregunta: "¿Para qué sirve configurar un método de respaldo ('local') al final de una lista de autenticación AAA en Cisco IOS?",
         opciones: [
           "Para permitir el acceso con un usuario local de emergencia en caso de que el servidor TACACS+ o RADIUS esté inalcanzable",
@@ -49,7 +49,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v1_5",
+        id: 5,
         pregunta: "¿Qué protocolo AAA es el estándar recomendado para autenticar usuarios finales en redes Wi-Fi empresariales y puertos 802.1X?",
         opciones: [
           "RADIUS",
@@ -66,9 +66,9 @@ module.exports = {
     titulo: "Experto - M4 Video 2: Control de Acceso IEEE 802.1X y MAB",
     tiempoSegundos: 60,
     codigoDesbloqueo: "EXP-M4V2-304",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m4v2_1",
+        id: 1,
         pregunta: "¿Cuáles son los tres roles principales que intervienen en una autenticación IEEE 802.1X?",
         opciones: [
           "Suplicante (cliente), Autenticador (switch/WLC) y Servidor de Autenticación (RADIUS/ISE)",
@@ -79,7 +79,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v2_2",
+        id: 2,
         pregunta: "¿Qué protocolo se utiliza entre el Suplicante y el Autenticador (switch) para transportar credenciales antes de que el puerto tenga dirección IP?",
         opciones: [
           "EAPoL (Extensible Authentication Protocol over LAN)",
@@ -90,7 +90,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v2_3",
+        id: 3,
         pregunta: "¿Para qué se utiliza MAB (MAC Authentication Bypass) en puertos configurados con 802.1X?",
         opciones: [
           "Para autenticar dispositivos que no soportan un cliente suplicante 802.1X (como impresoras IP, cámaras o sensores IoT) usando su dirección MAC",
@@ -101,7 +101,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v2_4",
+        id: 4,
         pregunta: "¿Qué es dACL (Downloadable ACL) en un entorno 802.1X con Cisco ISE?",
         opciones: [
           "Una lista de control de acceso almacenada centralmente en el servidor RADIUS que se descarga dinámicamente al puerto del switch según el perfil del usuario autenticado",
@@ -112,7 +112,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v2_5",
+        id: 5,
         pregunta: "¿Qué estado tiene un puerto configurado con 802.1X antes de que el dispositivo conectado complete exitosamente su autenticación?",
         opciones: [
           "No autorizado (Unauthorized): bloquea todo el tráfico excepto tramas EAPoL, CDP y LLDP",
@@ -129,9 +129,9 @@ module.exports = {
     titulo: "Experto - M4 Video 3: Seguridad del Plano de Control (CoPP) y uRPF",
     tiempoSegundos: 60,
     codigoDesbloqueo: "EXP-M4V3-879",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m4v3_1",
+        id: 1,
         pregunta: "¿Cuál es el objetivo principal de Control Plane Policing (CoPP) en un router empresarial o de borde?",
         opciones: [
           "Proteger la CPU del router limitando la tasa de paquetes dirigidos al plano de control (BGP, OSPF, SSH, ICMP) frente a ataques DoS",
@@ -142,7 +142,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v3_2",
+        id: 2,
         pregunta: "¿Qué problema ocurre si se configura una política CoPP demasiado restrictiva sin clasificar adecuadamente los protocolos de enrutamiento?",
         opciones: [
           "Se pueden descartar paquetes Hello o Keepalive legítimos, provocando la caída de adyacencias OSPF o sesiones BGP",
@@ -153,7 +153,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v3_3",
+        id: 3,
         pregunta: "¿Cómo funciona uRPF (Unicast Reverse Path Forwarding) en modo Estricto (Strict Mode) para mitigar ataques de IP Spoofing?",
         opciones: [
           "Verifica que la IP de origen del paquete exista en la tabla FIB y sea alcanzable exactamente por la misma interfaz por donde ingresó el paquete",
@@ -164,7 +164,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v3_4",
+        id: 4,
         pregunta: "¿En qué escenario se debe usar uRPF en modo Loose (Flexible) en lugar de modo Strict?",
         opciones: [
           "En redes con enrutamiento asimétrico (como conexiones multihomed a dos ISP) donde el tráfico entra por un enlace y sale por otro",
@@ -175,7 +175,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v3_5",
+        id: 5,
         pregunta: "¿Qué tecnología de cifrado de Capa 2 (IEEE 802.1AE) protege el tráfico punto a punto entre switches o entre switch y host contra escuchas físicas?",
         opciones: [
           "MACsec",
@@ -192,9 +192,9 @@ module.exports = {
     titulo: "Experto - M4 Video 4: Firewalls de Próxima Generación (NGFW) y ZBF",
     tiempoSegundos: 55,
     codigoDesbloqueo: "EXP-M4V4-192",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m4v4_1",
+        id: 1,
         pregunta: "¿Qué diferencia a un Next-Generation Firewall (NGFW) de un firewall tradicional basado únicamente en puertos y estados (Stateful)?",
         opciones: [
           "Inspección profunda de paquetes (DPI) con visibilidad de aplicaciones (Capa 7), IPS integrado e inteligencia de amenazas",
@@ -205,7 +205,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v4_2",
+        id: 2,
         pregunta: "¿Cómo opera Zone-Based Policy Firewall (ZBF) en routers Cisco IOS?",
         opciones: [
           "Agrupa interfaces en zonas de seguridad y aplica políticas de inspección sobre pares de zonas (Zone-Pairs) en una dirección específica",
@@ -216,7 +216,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v4_3",
+        id: 3,
         pregunta: "¿Qué acción de ZBF permite el tráfico saliente de una zona interna hacia Internet y crea dinámicamente una entrada de estado para permitir el tráfico de retorno?",
         opciones: [
           "inspect",
@@ -227,7 +227,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v4_4",
+        id: 4,
         pregunta: "¿Qué ocurre en Zone-Based Firewall si una interfaz pertenece a una zona de seguridad y otra interfaz NO pertenece a ninguna zona?",
         opciones: [
           "Todo el tráfico entre ambas interfaces queda bloqueado por defecto",
@@ -238,7 +238,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m4v4_5",
+        id: 5,
         pregunta: "¿Qué es la zona 'self' en Cisco Zone-Based Firewall?",
         opciones: [
           "Una zona reservada del sistema que representa al propio router (tráfico generado por el router o destinado a sus propias interfaces)",

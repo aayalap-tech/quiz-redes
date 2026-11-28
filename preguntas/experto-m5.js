@@ -1,11 +1,11 @@
-module.exports = {
+export default {
   "experto-m5-v1": {
     titulo: "Experto - M5 Video 1: Arquitectura Cisco SD-WAN y Planos",
     tiempoSegundos: 55,
     codigoDesbloqueo: "EXP-M5V1-540",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m5v1_1",
+        id: 1,
         pregunta: "¿Cuál es la función del componente vSmart en la arquitectura Cisco SD-WAN?",
         opciones: [
           "Es el controlador central del plano de control encargado de distribuir rutas OMP, políticas y claves de cifrado hacia los routers WAN Edge",
@@ -16,7 +16,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v1_2",
+        id: 2,
         pregunta: "¿Qué componente de Cisco SD-WAN actúa como orquestador inicial (plano de orquestación) para autenticar los dispositivos cuando se conectan a la red?",
         opciones: [
           "vBond",
@@ -27,7 +27,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v1_3",
+        id: 3,
         pregunta: "¿Qué protocolo propietario utiliza Cisco SD-WAN en el plano de control para intercambiar rutas, TLOCs y políticas entre vSmart y los routers Edge?",
         opciones: [
           "OMP (Overlay Management Protocol)",
@@ -38,7 +38,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v1_4",
+        id: 4,
         pregunta: "¿Qué representa un TLOC (Transport Locator) en Cisco SD-WAN?",
         opciones: [
           "El punto de conexión físico de un router WAN Edge hacia un transporte (ej. MPLS o Internet), identificado por System IP, Color y Encapsulación",
@@ -49,7 +49,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v1_5",
+        id: 5,
         pregunta: "¿Qué permite la función Application-Aware Routing (AAR) en SD-WAN?",
         opciones: [
           "Medir en tiempo real la latencia, pérdida de paquetes y jitter de cada enlace (BFD) y mover automáticamente aplicaciones críticas al mejor enlace disponible",
@@ -66,9 +66,9 @@ module.exports = {
     titulo: "Experto - M5 Video 2: Redes Basadas en Intención (SD-Access)",
     tiempoSegundos: 60,
     codigoDesbloqueo: "EXP-M5V2-816",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m5v2_1",
+        id: 1,
         pregunta: "¿Qué tecnologías fundamentales componen el plano de control y el plano de datos del Fabric en Cisco SD-Access?",
         opciones: [
           "LISP (Locator/ID Separation Protocol) para el plano de control y VXLAN para el plano de datos",
@@ -79,7 +79,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v2_2",
+        id: 2,
         pregunta: "¿Cómo logra Cisco SD-Access la microsegmentación de usuarios y dispositivos independientemente de su dirección IP o VLAN?",
         opciones: [
           "Mediante SGT (Scalable Group Tags) transportados dentro de la cabecera VXLAN-GPO",
@@ -90,7 +90,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v2_3",
+        id: 3,
         pregunta: "¿Qué función cumple un Edge Node en la arquitectura Cisco SD-Access?",
         opciones: [
           "Es el switch de acceso donde se conectan los endpoints finales, encargado de autenticarlos y encapsular/desencapsular tráfico VXLAN",
@@ -101,7 +101,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v2_4",
+        id: 4,
         pregunta: "¿Qué ventaja ofrece Anycast Gateway en todos los Edge Nodes de un Fabric SD-Access?",
         opciones: [
           "Permite que los dispositivos móviles hagan roaming entre distintos pisos o edificios manteniendo exactamente la misma dirección IP y puerta de enlace sin perder conectividad",
@@ -112,7 +112,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v2_5",
+        id: 5,
         pregunta: "¿Qué papel desempeña la red Underlay en SD-Access?",
         opciones: [
           "Proporcionar conectividad IP básica y alcanzabilidad entre todos los nodos físicos del fabric (habitualmente mediante IS-IS o OSPF)",
@@ -129,9 +129,9 @@ module.exports = {
     titulo: "Experto - M5 Video 3: APIs REST, JSON, NETCONF y RESTCONF",
     tiempoSegundos: 55,
     codigoDesbloqueo: "EXP-M5V3-273",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m5v3_1",
+        id: 1,
         pregunta: "¿Qué formato de intercambio de datos ligero y legible por humanos utiliza pares clave-valor y listas, siendo el más usado en APIs REST modernas?",
         opciones: [
           "JSON (JavaScript Object Notation)",
@@ -142,7 +142,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v3_2",
+        id: 2,
         pregunta: "¿Qué diferencia clave existe entre NETCONF y RESTCONF en la programabilidad de dispositivos de red?",
         opciones: [
           "NETCONF usa transporte SSH (puerto 830) y codificación XML; RESTCONF usa HTTPS y soporta tanto JSON como XML",
@@ -153,7 +153,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v3_3",
+        id: 3,
         pregunta: "¿Qué función cumple el lenguaje de modelado YANG en la automatización de redes?",
         opciones: [
           "Definir de forma estructurada y estandarizada cómo se organizan los datos de configuración y estado operativo en los dispositivos de red",
@@ -164,7 +164,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v3_4",
+        id: 4,
         pregunta: "¿Qué método HTTP en una API REST o RESTCONF se utiliza habitualmente para consultar o leer información sin modificar la configuración del dispositivo?",
         opciones: [
           "GET",
@@ -175,7 +175,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v3_5",
+        id: 5,
         pregunta: "¿Qué significa que una operación de automatización o método HTTP (como PUT o DELETE) sea 'idempotente'?",
         opciones: [
           "Que ejecutar la misma solicitud una o múltiples veces produce exactamente el mismo estado final en el dispositivo sin efectos secundarios",
@@ -192,9 +192,9 @@ module.exports = {
     titulo: "Experto - M5 Video 4: Automatización con Python y Ansible",
     tiempoSegundos: 60,
     codigoDesbloqueo: "EXP-M5V4-995",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m5v4_1",
+        id: 1,
         pregunta: "¿Por qué Ansible se considera una herramienta 'Agentless' (sin agentes) en la automatización de redes?",
         opciones: [
           "Porque no requiere instalar ningún software adicional en los routers o switches; se conecta directamente mediante SSH o APIs desde el nodo de control",
@@ -205,7 +205,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v4_2",
+        id: 2,
         pregunta: "¿En qué formato de texto estructurado basado en indentación se escriben los Playbooks de Ansible?",
         opciones: [
           "YAML (.yml / .yaml)",
@@ -216,7 +216,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v4_3",
+        id: 3,
         pregunta: "¿Qué librería de Python es ampliamente utilizada para conectarse por SSH a dispositivos multi-fabricante (Cisco, Juniper, Arista) y ejecutar comandos CLI de forma estructurada?",
         opciones: [
           "Netmiko",
@@ -227,7 +227,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v4_4",
+        id: 4,
         pregunta: "¿Cuál es la función del archivo de Inventario (Inventory) en Ansible?",
         opciones: [
           "Listar los dispositivos administrados (IPs o nombres DNS), agruparlos por roles o sedes y definir variables de conexión",
@@ -238,7 +238,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m5v4_5",
+        id: 5,
         pregunta: "¿Qué beneficio aporta integrar Git en un flujo de trabajo NetDevOps con Ansible y Python?",
         opciones: [
           "Control de versiones, historial de cambios auditable y capacidad de revertir configuraciones de red ante errores humanos",
