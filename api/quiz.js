@@ -1,4 +1,3 @@
-// Banco de preguntas oculto en el servidor
 const bancoPreguntas = {
   "m1-v1": {
     titulo: "Módulo 1 - Video 1: Modelo OSI y Direccionamiento IP",
@@ -9,7 +8,7 @@ const bancoPreguntas = {
         id: 1,
         pregunta: "¿En qué capa del modelo OSI opera un Switch tradicional basado en direcciones MAC?",
         opciones: ["Capa 1 (Física)", "Capa 2 (Enlace de datos)", "Capa 3 (Red)", "Capa 4 (Transporte)"],
-        correcta: 1 // Índice 1 = "Capa 2 (Enlace de datos)"
+        correcta: 1
       },
       {
         id: 2,
@@ -37,33 +36,45 @@ const bancoPreguntas = {
       }
     ]
   }
-  // Aquí debajo puedes duplicar el bloque anterior para "m1-v2", "m1-v3", etc.
 };
 
 export default function handler(req, res) {
   const videoId = req.query.v;
   const modulo = bancoPreguntas[videoId];
 
-  // Si alguien entra sin parámetro (?v=...) o inventa uno, bloqueamos el acceso
   if (!modulo) {
     return res.status(404).json({ error: "Acceso no válido. Abre este enlace desde tu lección en Hotmart." });
   }
 
-  // PETICIÓN GET: El alumno abre el quiz -> Enviamos 1 pregunta al azar SIN la respuesta ni el código
+  // PETICIÓN GET: Elige al azar sin repetir hasta completar todo el banco
   if (req.method === "GET") {
-    const indiceAzar = Math.floor(Math.random() * modulo.variaciones.length);
-    const preguntaElegida = modulo.variaciones[indiceAzar];
+    const evitarTexto = req.query.evitar || "";
+    const vistasIds = evitarTexto ? evitarTexto.split(",").map(Number) : [];
+
+    // Filtramos las preguntas que todavía NO han salido
+    let disponibles = modulo.variaciones.filter(p => !vistasIds.includes(p.id));
+    let cicloReiniciado = false;
+
+    // Si ya salieron todas (disponibles quedó vacío), reiniciamos el banco completo
+    if (disponibles.length === 0) {
+      disponibles = modulo.variaciones;
+      cicloReiniciado = true;
+    }
+
+    const indiceAzar = Math.floor(Math.random() * disponibles.length);
+    const preguntaElegida = disponibles[indiceAzar];
 
     return res.status(200).json({
       titulo: modulo.titulo,
       tiempo: modulo.tiempoSegundos,
       preguntaId: preguntaElegida.id,
       pregunta: preguntaElegida.pregunta,
-      opciones: preguntaElegida.opciones
+      opciones: preguntaElegida.opciones,
+      cicloReiniciado
     });
   }
 
-  // PETICIÓN POST: El alumno responde -> Verificamos en el servidor y damos el código solo si acierta
+  // PETICIÓN POST: Validación de respuesta
   if (req.method === "POST") {
     const { preguntaId, respuestaSeleccionada } = req.body;
     const preguntaOriginal = modulo.variaciones.find(p => p.id === preguntaId);

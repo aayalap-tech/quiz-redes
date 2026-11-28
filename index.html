@@ -63,8 +63,12 @@
         return;
       }
 
+      // Recuperamos el historial de preguntas ya vistas en este video
+      const claveMemoria = `historial_preguntas_${videoId}`;
+      let vistas = JSON.parse(localStorage.getItem(claveMemoria) || "[]");
+
       try {
-        const res = await fetch(`/api/quiz?v=${encodeURIComponent(videoId)}`);
+        const res = await fetch(`/api/quiz?v=${encodeURIComponent(videoId)}&evitar=${vistas.join(",")}`);
         const data = await res.json();
 
         if (!res.ok) {
@@ -72,6 +76,17 @@
           document.getElementById("mensaje-texto").textContent = data.error;
           return;
         }
+
+        // Si ya completó las 5 preguntas, limpiamos el historial para empezar una ronda nueva
+        if (data.cicloReiniciado) {
+          vistas = [];
+        }
+
+        // Agregamos la pregunta actual a la lista de vistas
+        if (!vistas.includes(data.preguntaId)) {
+          vistas.push(data.preguntaId);
+        }
+        localStorage.setItem(claveMemoria, JSON.stringify(vistas));
 
         preguntaActualId = data.preguntaId;
         document.getElementById("titulo-modulo").textContent = data.titulo;
