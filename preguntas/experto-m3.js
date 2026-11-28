@@ -1,11 +1,11 @@
-module.exports = {
+export default {
   "experto-m3-v1": {
     titulo: "Experto - M3 Video 1: Arquitectura QoS y Clasificación/Marcado",
     tiempoSegundos: 55,
     codigoDesbloqueo: "EXP-M3V1-285",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m3v1_1",
+        id: 1,
         pregunta: "¿Cuál es el modelo estándar de Calidad de Servicio (QoS) más utilizado en redes empresariales por su escalabilidad sin mantener estado por flujo?",
         opciones: [
           "DiffServ (Differentiated Services)",
@@ -16,7 +16,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v1_2",
+        id: 2,
         pregunta: "¿Cuántos bits utiliza el campo DSCP (Differentiated Services Code Point) dentro de la cabecera IP para clasificar paquetes?",
         opciones: [
           "6 bits (permitiendo hasta 64 clases de tráfico)",
@@ -27,7 +27,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v1_3",
+        id: 3,
         pregunta: "¿Qué valor DSCP es el estándar recomendado mundialmente para marcar tráfico de Voz sobre IP (VoIP) en tiempo real?",
         opciones: [
           "EF (Expedited Forwarding - DSCP 46)",
@@ -38,7 +38,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v1_4",
+        id: 4,
         pregunta: "¿En qué punto de la red se recomienda realizar la clasificación y el marcado inicial del tráfico (Trust Boundary)?",
         opciones: [
           "Lo más cerca posible del origen (en el switch de acceso o el propio teléfono IP)",
@@ -49,7 +49,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v1_5",
+        id: 5,
         pregunta: "¿Qué campo de Capa 2 en tramas Ethernet 802.1Q permite transportar la prioridad CoS (Class of Service)?",
         opciones: [
           "Los 3 bits PCP (Priority Code Point) de la etiqueta 802.1Q (valores 0 a 7)",
@@ -66,9 +66,9 @@ module.exports = {
     titulo: "Experto - M3 Video 2: Gestión de Congestión (CBWFQ y LLQ)",
     tiempoSegundos: 60,
     codigoDesbloqueo: "EXP-M3V2-739",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m3v2_1",
+        id: 1,
         pregunta: "¿Qué mejora introduce LLQ (Low Latency Queuing) sobre CBWFQ?",
         opciones: [
           "Añade una cola de prioridad estricta (Priority Queue) para tráfico sensible al retardo como voz y video interactivo",
@@ -79,7 +79,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v2_2",
+        id: 2,
         pregunta: "¿Qué ocurre si el tráfico en la cola de prioridad estricta de LLQ supera el ancho de banda asignado durante momentos de congestión?",
         opciones: [
           "Un policer integrado descarta el exceso para evitar que la voz deje sin ancho de banda (starvation) a las demás colas de datos",
@@ -90,7 +90,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v2_3",
+        id: 3,
         pregunta: "¿Qué diferencia fundamental existe entre Traffic Policing y Traffic Shaping?",
         opciones: [
           "Policing descarta o remarca el tráfico excedente de inmediato; Shaping almacena el exceso en buffer y lo suaviza para enviarlo después",
@@ -101,7 +101,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v2_4",
+        id: 4,
         pregunta: "¿Qué técnica de prevención de congestión descarta paquetes selectivamente antes de que la cola se llene por completo para evitar la sincronización global de TCP?",
         opciones: [
           "WRED (Weighted Random Early Detection)",
@@ -112,7 +112,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v2_5",
+        id: 5,
         pregunta: "¿Cuáles son los tres componentes principales de la arquitectura MQC (Modular QoS CLI) en Cisco IOS?",
         opciones: [
           "Class-map (clasificar), Policy-map (aplicar acciones) y Service-policy (asociar a la interfaz)",
@@ -129,9 +129,9 @@ module.exports = {
     titulo: "Experto - M3 Video 3: Enrutamiento Multicast (IGMP y PIM)",
     tiempoSegundos: 60,
     codigoDesbloqueo: "EXP-M3V3-492",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m3v3_1",
+        id: 1,
         pregunta: "¿Qué rango de direcciones IPv4 está reservado exclusivamente para grupos Multicast (Clase D)?",
         opciones: [
           "224.0.0.0 a 239.255.255.255",
@@ -142,7 +142,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v3_2",
+        id: 2,
         pregunta: "¿Qué protocolo utilizan los hosts finales (receptores) para informar a su router local que desean unirse a un grupo Multicast?",
         opciones: [
           "IGMP (Internet Group Management Protocol)",
@@ -153,7 +153,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v3_3",
+        id: 3,
         pregunta: "¿Para qué sirve IGMP Snooping en un switch de Capa 2?",
         opciones: [
           "Inspeccionar los mensajes IGMP para enviar el tráfico multicast únicamente hacia los puertos que tienen receptores interesados, evitando inundar toda la VLAN",
@@ -164,7 +164,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v3_4",
+        id: 4,
         pregunta: "¿Qué diferencia operativa existe entre PIM Dense Mode (PIM-DM) y PIM Sparse Mode (PIM-SM)?",
         opciones: [
           "PIM-DM inunda toda la red periódicamente (push) y poda donde no hay receptores; PIM-SM solo envía tráfico hacia quienes lo solicitan explícitamente (pull) usando un Rendezvous Point (RP)",
@@ -175,7 +175,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v3_5",
+        id: 5,
         pregunta: "¿Qué es la verificación RPF (Reverse Path Forwarding) en el enrutamiento Multicast?",
         opciones: [
           "Una comprobación en la tabla unicast para asegurar que el paquete multicast llegó por la misma interfaz que el router usaría para alcanzar la IP de origen, previniendo bucles",
@@ -192,9 +192,9 @@ module.exports = {
     titulo: "Experto - M3 Video 4: Rendezvous Point (RP) y Anycast RP",
     tiempoSegundos: 55,
     codigoDesbloqueo: "EXP-M3V4-951",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m3v4_1",
+        id: 1,
         pregunta: "¿Qué función cumple el Rendezvous Point (RP) en una red PIM Sparse Mode?",
         opciones: [
           "Actuar como punto de encuentro central donde los emisores registran sus fuentes multicast y los receptores se unen al árbol compartido (*,G)",
@@ -205,7 +205,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v4_2",
+        id: 2,
         pregunta: "¿Qué protocolo dinámico estándar permite distribuir información sobre el Rendezvous Point (RP) a todos los routers PIM de la red?",
         opciones: [
           "BSR (Bootstrap Router) o Auto-RP",
@@ -216,7 +216,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v4_3",
+        id: 3,
         pregunta: "¿Cómo logra Anycast RP ofrecer alta disponibilidad y balanceo de carga para el Rendezvous Point?",
         opciones: [
           "Configurando la misma dirección IP Loopback en dos o más routers RP y sincronizando sus fuentes activas mediante MSDP o PIM",
@@ -227,7 +227,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v4_4",
+        id: 4,
         pregunta: "¿Qué significa la transición SPT (Shortest Path Tree) Switchover en PIM Sparse Mode?",
         opciones: [
           "El proceso mediante el cual el router de último salto cambia del árbol compartido (*,G) hacia el árbol más corto directo (S,G) hacia la fuente tras recibir el primer paquete",
@@ -238,7 +238,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m3v4_5",
+        id: 5,
         pregunta: "¿Qué variante de PIM elimina por completo la necesidad de un Rendezvous Point (RP) cuando el receptor ya conoce de antemano la IP exacta de la fuente (S,G)?",
         opciones: [
           "PIM-SSM (Source-Specific Multicast) usando IGMPv3",

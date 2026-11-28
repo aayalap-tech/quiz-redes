@@ -1,11 +1,11 @@
-module.exports = {
+export default {
   "experto-m1-v1": {
     titulo: "Experto - M1 Video 1: Fundamentos de eBGP e iBGP",
     tiempoSegundos: 55,
     codigoDesbloqueo: "EXP-M1V1-901",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m1v1_1",
+        id: 1,
         pregunta: "¿Cuál es la principal diferencia de vecindad entre eBGP e iBGP?",
         opciones: [
           "eBGP se establece entre distintos Sistemas Autónomos (AS) e iBGP dentro del mismo AS",
@@ -16,7 +16,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v1_2",
+        id: 2,
         pregunta: "¿Qué protocolo de transporte y puerto utiliza BGP para establecer sesiones entre pares?",
         opciones: [
           "TCP puerto 179",
@@ -27,7 +27,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v1_3",
+        id: 3,
         pregunta: "¿Por qué iBGP exige una topología Full-Mesh (malla completa) o Route Reflectors?",
         opciones: [
           "Porque un router iBGP no reenvía rutas aprendidas de un vecino iBGP hacia otro vecino iBGP para evitar bucles",
@@ -38,7 +38,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v1_4",
+        id: 4,
         pregunta: "¿Qué valor de TTL por defecto tienen los paquetes de sesión en eBGP directamente conectados?",
         opciones: [
           "1 (requiriendo ebgp-multihop si se usan interfaces Loopback)",
@@ -49,7 +49,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v1_5",
+        id: 5,
         pregunta: "¿En qué estado de la máquina de estados BGP se intercambian mensajes UPDATE con las rutas de red?",
         opciones: [
           "Established",
@@ -66,9 +66,9 @@ module.exports = {
     titulo: "Experto - M1 Video 2: Atributos BGP y Selección de Ruta",
     tiempoSegundos: 60,
     codigoDesbloqueo: "EXP-M1V2-415",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m1v2_1",
+        id: 1,
         pregunta: "¿Cuál es el primer atributo que evalúa BGP para elegir la mejor ruta tras verificar que el Next-Hop sea alcanzable?",
         opciones: [
           "Weight (atributo propietario de Cisco, mayor valor gana)",
@@ -79,7 +79,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v2_2",
+        id: 2,
         pregunta: "¿Qué atributo BGP es local al Sistema Autónomo y se usa para indicar a todos los routers internos cuál es el mejor punto de salida?",
         opciones: [
           "Local Preference (mayor valor tiene prioridad)",
@@ -90,7 +90,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v2_3",
+        id: 3,
         pregunta: "¿Para qué se utiliza la técnica de AS-Path Prepending en el tráfico entrante hacia nuestro AS?",
         opciones: [
           "Para alargar artificialmente nuestro número de AS en los anuncios y hacer menos atractiva una ruta de respaldo",
@@ -101,7 +101,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v2_4",
+        id: 4,
         pregunta: "¿Qué atributo BGP permite sugerir a un Sistema Autónomo vecino cuál de múltiples enlaces hacia nosotros debe preferir para tráfico entrante?",
         opciones: [
           "MED (Multi-Exit Discriminator, donde el menor valor gana)",
@@ -112,7 +112,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v2_5",
+        id: 5,
         pregunta: "¿Qué comando se configura en un router de borde iBGP para evitar problemas de alcanzabilidad con rutas aprendidas por eBGP?",
         opciones: [
           "neighbor [IP] next-hop-self",
@@ -129,9 +129,9 @@ module.exports = {
     titulo: "Experto - M1 Video 3: Redistribución de Rutas y Route-Maps",
     tiempoSegundos: 60,
     codigoDesbloqueo: "EXP-M1V3-772",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m1v3_1",
+        id: 1,
         pregunta: "¿Cuál es el riesgo principal al realizar redistribución mutua entre dos protocolos de enrutamiento (ej. OSPF y EIGRP) en dos puntos distintos?",
         opciones: [
           "Bucles de enrutamiento y enrutamiento subóptimo por diferencias en la Distancia Administrativa",
@@ -142,7 +142,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v3_2",
+        id: 2,
         pregunta: "¿Qué parámetro es obligatorio especificar (métrica semilla) al redistribuir rutas externas hacia OSPF si no se usa el valor por defecto?",
         opciones: [
           "El parámetro 'subnets' para que no redistribuya únicamente redes con clase (classful)",
@@ -153,7 +153,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v3_3",
+        id: 3,
         pregunta: "¿Qué función cumple una sentencia 'route-map' con etiqueta (route-tag) durante la redistribución?",
         opciones: [
           "Marcar las rutas redistribuidas para filtrarlas en el segundo router de borde y impedir que regresen al protocolo original",
@@ -164,7 +164,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v3_4",
+        id: 4,
         pregunta: "¿Qué ocurre al final de un Route-Map si un paquete o ruta no coincide con ninguna sentencia 'permit' declarada?",
         opciones: [
           "Se aplica un 'deny' implícito que descarta o bloquea la ruta",
@@ -175,7 +175,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v3_5",
+        id: 5,
         pregunta: "¿Qué tipo de ruta externa OSPF (E1 vs E2) suma el costo interno de OSPF al costo externo inicial?",
         opciones: [
           "OSPF External Type 1 (E1)",
@@ -192,9 +192,9 @@ module.exports = {
     titulo: "Experto - M1 Video 4: Policy-Based Routing (PBR) y VRF",
     tiempoSegundos: 55,
     codigoDesbloqueo: "EXP-M1V4-338",
-    preguntas: [
+    variaciones: [
       {
-        id: "exp_m1v4_1",
+        id: 1,
         pregunta: "¿En qué se diferencia el Policy-Based Routing (PBR) del enrutamiento tradicional?",
         opciones: [
           "Permite enrutar tráfico basándose en la IP de origen, puerto o aplicación antes de consultar la tabla de enrutamiento destino",
@@ -205,7 +205,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v4_2",
+        id: 2,
         pregunta: "¿En qué dirección de la interfaz se aplica siempre una política PBR mediante el comando 'ip policy route-map'?",
         opciones: [
           "En sentido entrante (inbound) en la interfaz por donde llega el tráfico",
@@ -216,7 +216,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v4_3",
+        id: 3,
         pregunta: "¿Qué tecnología permite mantener múltiples tablas de enrutamiento completamente aisladas dentro de un mismo router físico?",
         opciones: [
           "VRF (Virtual Routing and Forwarding)",
@@ -227,7 +227,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v4_4",
+        id: 4,
         pregunta: "¿Qué ventaja ofrece VRF-Lite en redes empresariales multi-cliente o con departamentos aislados?",
         opciones: [
           "Permite usar direcciones IP privadas solapadas (duplicadas) en distintos departamentos sin conflictos en el mismo router",
@@ -238,7 +238,7 @@ module.exports = {
         correcta: 0
       },
       {
-        id: "exp_m1v4_5",
+        id: 5,
         pregunta: "¿Qué comando se utiliza para verificar la tabla de enrutamiento específica de una instancia VRF llamada 'FINANZAS'?",
         opciones: [
           "show ip route vrf FINANZAS",
