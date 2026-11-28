@@ -1,41 +1,25 @@
+import basicoM1 from "../preguntas/basico-m1.js";
+import basicoM2 from "../preguntas/basico-m2.js";
+import basicoM3 from "../preguntas/basico-m3.js";
+import basicoM4 from "../preguntas/basico-m4.js";
+import basicoM5 from "../preguntas/basico-m5.js";
+
+import intermedioM1 from "../preguntas/intermedio-m1.js";
+import intermedioM2 from "../preguntas/intermedio-m2.js";
+import intermedioM3 from "../preguntas/intermedio-m3.js";
+import intermedioM4 from "../preguntas/intermedio-m4.js";
+import intermedioM5 from "../preguntas/intermedio-m5.js";
+
+import avanzadoM1 from "../preguntas/avanzado-m1.js";
+import avanzadoM2 from "../preguntas/avanzado-m2.js";
+import avanzadoM3 from "../preguntas/avanzado-m3.js";
+import avanzadoM4 from "../preguntas/avanzado-m4.js";
+import avanzadoM5 from "../preguntas/avanzado-m5.js";
+
 const bancoPreguntas = {
-  "m1-v1": {
-    titulo: "Módulo 1 - Video 1: Modelo OSI y Direccionamiento IP",
-    tiempoSegundos: 45,
-    codigoDesbloqueo: "NET-M1V1-842",
-    variaciones: [
-      {
-        id: 1,
-        pregunta: "¿En qué capa del modelo OSI opera un Switch tradicional basado en direcciones MAC?",
-        opciones: ["Capa 1 (Física)", "Capa 2 (Enlace de datos)", "Capa 3 (Red)", "Capa 4 (Transporte)"],
-        correcta: 1
-      },
-      {
-        id: 2,
-        pregunta: "¿Cuál es la máscara de subred en formato decimal equivalente a un prefijo /24?",
-        opciones: ["255.255.0.0", "255.255.255.128", "255.255.255.0", "255.255.255.252"],
-        correcta: 2
-      },
-      {
-        id: 3,
-        pregunta: "¿Qué protocolo se encarga de traducir nombres de dominio (como google.com) a direcciones IP?",
-        opciones: ["DHCP", "ARP", "DNS", "ICMP"],
-        correcta: 2
-      },
-      {
-        id: 4,
-        pregunta: "¿Qué comando en Cisco IOS te permite pasar del modo usuario (>) al modo privilegiado (#)?",
-        opciones: ["configure terminal", "enable", "show running-config", "interface vlan 1"],
-        correcta: 1
-      },
-      {
-        id: 5,
-        pregunta: "¿Cuál de las siguientes direcciones IPv4 corresponde a un rango privado de Clase C?",
-        opciones: ["192.168.10.5", "8.8.8.8", "172.32.0.1", "11.0.0.1"],
-        correcta: 0
-      }
-    ]
-  }
+  ...basicoM1, ...basicoM2, ...basicoM3, ...basicoM4, ...basicoM5,
+  ...intermedioM1, ...intermedioM2, ...intermedioM3, ...intermedioM4, ...intermedioM5,
+  ...avanzadoM1, ...avanzadoM2, ...avanzadoM3, ...avanzadoM4, ...avanzadoM5,
 };
 
 export default function handler(req, res) {
@@ -46,16 +30,13 @@ export default function handler(req, res) {
     return res.status(404).json({ error: "Acceso no válido. Abre este enlace desde tu lección en Hotmart." });
   }
 
-  // PETICIÓN GET: Elige al azar sin repetir hasta completar todo el banco
   if (req.method === "GET") {
     const evitarTexto = req.query.evitar || "";
     const vistasIds = evitarTexto ? evitarTexto.split(",").map(Number) : [];
 
-    // Filtramos las preguntas que todavía NO han salido
     let disponibles = modulo.variaciones.filter(p => !vistasIds.includes(p.id));
     let cicloReiniciado = false;
 
-    // Si ya salieron todas (disponibles quedó vacío), reiniciamos el banco completo
     if (disponibles.length === 0) {
       disponibles = modulo.variaciones;
       cicloReiniciado = true;
@@ -74,7 +55,6 @@ export default function handler(req, res) {
     });
   }
 
-  // PETICIÓN POST: Validación de respuesta
   if (req.method === "POST") {
     const { preguntaId, respuestaSeleccionada } = req.body;
     const preguntaOriginal = modulo.variaciones.find(p => p.id === preguntaId);
