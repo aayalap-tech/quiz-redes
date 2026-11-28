@@ -29,8 +29,122 @@ const bancoPreguntas = {
   ...expertoM1, ...expertoM2, ...expertoM3, ...expertoM4, ...expertoM5,
 };
 
+// Códigos fijos y estáticos (Enlace Codificado -> ID Normal)
+const codigosFijos = {
+  // BÁSICO (20)
+  "b1m1v1-84k": "basico-m1-v1",
+  "b1m1v2-39m": "basico-m1-v2",
+  "b1m1v3-72p": "basico-m1-v3",
+  "b1m1v4-15x": "basico-m1-v4",
+
+  "b1m2v1-61r": "basico-m2-v1",
+  "b1m2v2-94t": "basico-m2-v2",
+  "b1m2v3-28w": "basico-m2-v3",
+  "b1m2v4-53z": "basico-m2-v4",
+
+  "b1m3v1-47b": "basico-m3-v1",
+  "b1m3v2-80c": "basico-m3-v2",
+  "b1m3v3-19d": "basico-m3-v3",
+  "b1m3v4-66f": "basico-m3-v4",
+
+  "b1m4v1-31g": "basico-m4-v1",
+  "b1m4v2-75h": "basico-m4-v2",
+  "b1m4v3-58j": "basico-m4-v3",
+  "b1m4v4-92k": "basico-m4-v4",
+
+  "b1m5v1-24l": "basico-m5-v1",
+  "b1m5v2-68n": "basico-m5-v2",
+  "b1m5v3-83q": "basico-m5-v3",
+  "b1m5v4-46s": "basico-m5-v4",
+
+  // INTERMEDIO (20)
+  "i2m1v1-11a": "intermedio-m1-v1",
+  "i2m1v2-57e": "intermedio-m1-v2",
+  "i2m1v3-89i": "intermedio-m1-v3",
+  "i2m1v4-34o": "intermedio-m1-v4",
+
+  "i2m2v1-76u": "intermedio-m2-v1",
+  "i2m2v2-22y": "intermedio-m2-v2",
+  "i2m2v3-65k": "intermedio-m2-v3",
+  "i2m2v4-98m": "intermedio-m2-v4",
+
+  "i2m3v1-41p": "intermedio-m3-v1",
+  "i2m3v2-85r": "intermedio-m3-v2",
+  "i2m3v3-17t": "intermedio-m3-v3",
+  "i2m3v4-60v": "intermedio-m3-v4",
+
+  "i2m4v1-37x": "intermedio-m4-v1",
+  "i2m4v2-71z": "intermedio-m4-v2",
+  "i2m4v3-54b": "intermedio-m4-v3",
+  "i2m4v4-90d": "intermedio-m4-v4",
+
+  "i2m5v1-29f": "intermedio-m5-v1",
+  "i2m5v2-63h": "intermedio-m5-v2",
+  "i2m5v3-88j": "intermedio-m5-v3",
+  "i2m5v4-44l": "intermedio-m5-v4",
+
+  // AVANZADO (20)
+  "a3m1v1-13n": "avanzado-m1-v1",
+  "a3m1v2-59q": "avanzado-m1-v2",
+  "a3m1v3-82s": "avanzado-m1-v3",
+  "a3m1v4-36u": "avanzado-m1-v4",
+
+  "a3m2v1-78w": "avanzado-m2-v1",
+  "a3m2v2-25y": "avanzado-m2-v2",
+  "a3m2v3-67a": "avanzado-m2-v3",
+  "a3m2v4-95c": "avanzado-m2-v4",
+
+  "a3m3v1-42e": "avanzado-m3-v1",
+  "a3m3v2-86g": "avanzado-m3-v2",
+  "a3m3v3-18i": "avanzado-m3-v3",
+  "a3m3v4-62k": "avanzado-m3-v4",
+
+  "a3m4v1-35m": "avanzado-m4-v1",
+  "a3m4v2-74p": "avanzado-m4-v2",
+  "a3m4v3-51r": "avanzado-m4-v3",
+  "a3m4v4-91t": "avanzado-m4-v4",
+
+  "a3m5v1-27v": "avanzado-m5-v1",
+  "a3m5v2-69x": "avanzado-m5-v2",
+  "a3m5v3-84z": "avanzado-m5-v3",
+  "a3m5v4-48b": "avanzado-m5-v4",
+
+  // EXPERTO (20)
+  "e4m1v1-14d": "experto-m1-v1",
+  "e4m1v2-56f": "experto-m1-v2",
+  "e4m1v3-81h": "experto-m1-v3",
+  "e4m1v4-33j": "experto-m1-v4",
+
+  "e4m2v1-77l": "experto-m2-v1",
+  "e4m2v2-21n": "experto-m2-v2",
+  "e4m2v3-64p": "experto-m2-v3",
+  "e4m2v4-96r": "experto-m2-v4",
+
+  "e4m3v1-43t": "experto-m3-v1",
+  "e4m3v2-87v": "experto-m3-v2",
+  "e4m3v3-16x": "experto-m3-v3",
+  "e4m3v4-59z": "experto-m3-v4",
+
+  "e4m4v1-32a": "experto-m4-v1",
+  "e4m4v2-73c": "experto-m4-v2",
+  "e4m4v3-52e": "experto-m4-v3",
+  "e4m4v4-93g": "experto-m4-v4",
+
+  "e4m5v1-26i": "experto-m5-v1",
+  "e4m5v2-61k": "experto-m5-v2",
+  "e4m5v3-80m": "experto-m5-v3",
+  "e4m5v4-45p": "experto-m5-v4",
+};
+
+function resolverVideoId(entrada) {
+  if (!entrada) return null;
+  if (bancoPreguntas[entrada]) return entrada;
+  if (codigosFijos[entrada]) return codigosFijos[entrada];
+  return null;
+}
+
 export default function handler(req, res) {
-  const videoId = req.query.v;
+  const videoId = resolverVideoId(req.query.v);
   const modulo = bancoPreguntas[videoId];
 
   if (!modulo) {
